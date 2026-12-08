@@ -1,0 +1,26 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: return-refund-agent
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  data-dir: ./data
+  # 审批挂起超时阈值（毫秒）：超过则自动升级一级，演示用 180s
+  approval-escalate-ms: 180000
+  # 超时扫描间隔
+  escalate-scan-ms: 15000
+
+logging:
+  level:
+    root: INFO
+    com.myzhgjb.refund: INFO
