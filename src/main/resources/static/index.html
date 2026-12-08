@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>退货退款审批流 · 长任务工作台</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">RF</div>
+        <div class="brand-text">
+            <h1>退货退款审批流</h1>
+            <p>金额分级审批 · 退款幂等 · 退款失败重试 · 审批超时升级</p>
+        </div>
+    </div>
+    <div class="top-actions">
+        <span class="pill" id="escalateBadge">超时阈值 --</span>
+        <span class="pill pill-ok" id="cpBadge">检查点 --</span>
+        <button class="btn primary" id="btnSeed">一键造演示单</button>
+        <button class="btn ghost" id="btnEscalate">扫描超时</button>
+        <button class="btn ghost" id="btnReset">重置</button>
+    </div>
+</header>
+
+<main>
+    <section class="kpis" id="kpis"></section>
+
+    <div class="layout">
+        <aside class="panel list-panel">
+            <div class="panel-head">
+                <h2>退货单</h2>
+                <button class="btn small" id="btnNew">+ 新建</button>
+            </div>
+            <div class="order-list" id="refundList">
+                <div class="empty">暂无退货单，点右上角「一键造演示单」</div>
+            </div>
+        </aside>
+
+        <section class="panel detail-panel" id="detail">
+            <div class="empty big">
+                <div class="empty-icon">◷</div>
+                <p>选择左侧退货单查看审批链路与退款幂等演示</p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
